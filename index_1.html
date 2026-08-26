@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>스르륵 소식방 댓글</title>
+<style>
+  body { margin: 0; padding: 8px 4px; font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; background: transparent; }
+  #cusdis_thread { min-height: 200px; }
+  .err { color: #999; font-size: 14px; text-align: center; padding: 24px; }
+</style>
+</head>
+<body>
+<div id="cusdis_thread"></div>
+<script>
+  // 사용법: index.html?id=<글 고유값>&title=<글 제목>
+  // 예) https://내주소/index.html?id=v1-4&title=v1.4%20업데이트%20안내
+  var APP_ID = "eb9238c2-fc63-492e-bc7d-fb517969cfb3";
+
+  var q = new URLSearchParams(location.search);
+  var pageId = q.get("id");
+  var title = q.get("title") || pageId;
+  var el = document.getElementById("cusdis_thread");
+
+  if (!pageId) {
+    el.innerHTML = '<p class="err">주소에 id 값이 없습니다. (예: index.html?id=v1-4)</p>';
+  } else {
+    el.setAttribute("data-host", "https://cusdis.com");
+    el.setAttribute("data-app-id", APP_ID);
+    el.setAttribute("data-page-id", pageId);
+    el.setAttribute("data-page-url", location.href);
+    el.setAttribute("data-page-title", title);
+    var s = document.createElement("script");
+    s.src = "https://cusdis.com/js/cusdis.es.js";
+    s.async = true;
+    s.defer = true;
+    document.body.appendChild(s);
+  }
+</script>
+</body>
+</html>
